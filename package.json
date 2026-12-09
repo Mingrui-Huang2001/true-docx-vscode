@@ -1,0 +1,141 @@
+{
+  "name": "true-docx-vscode",
+  "displayName": "TrueDocx - Pixel-Perfect Word Preview & Quick Editor",
+  "description": "Pixel-perfect Word (.docx) preview powered by native WPS/Word/LibreOffice + HiDPI PDF.js, with auto fit-to-width, in-document search, PDF export, hot reload, and lossless inline text editing.",
+  "version": "0.3.0",
+  "publisher": "Mingrui-Huang2001",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mingrui-Huang2001/true-docx-vscode.git"
+  },
+  "homepage": "https://github.com/Mingrui-Huang2001/true-docx-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/Mingrui-Huang2001/true-docx-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "docx",
+    "word",
+    "wps",
+    "libreoffice",
+    "preview",
+    "viewer",
+    "editor",
+    "pdf",
+    "chinese"
+  ],
+  "activationEvents": [
+    "onCustomEditor:trueDocx.viewer"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "trueDocx.viewer",
+        "displayName": "TrueDocx Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "trueDocx.openWithTrueDocx",
+        "title": "TrueDocx: Open with TrueDocx Preview"
+      },
+      {
+        "command": "trueDocx.exportPdf",
+        "title": "TrueDocx: Export Current .docx to PDF"
+      },
+      {
+        "command": "trueDocx.clearCache",
+        "title": "TrueDocx: Clear Render Cache"
+      },
+      {
+        "command": "trueDocx.captureWindow",
+        "title": "TrueDocx: Capture VS Code Window"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "trueDocx.openWithTrueDocx",
+          "when": "resourceExtname == .docx",
+          "group": "navigation"
+        },
+        {
+          "command": "trueDocx.exportPdf",
+          "when": "resourceExtname == .docx",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TrueDocx",
+      "properties": {
+        "trueDocx.engine": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "wps",
+            "word",
+            "libreoffice"
+          ],
+          "default": "auto",
+          "description": "Rendering engine used to convert .docx to pixel-perfect PDF. 'auto' prefers WPS/Word on Windows and LibreOffice cross-platform."
+        },
+        "trueDocx.minComfortableScale": {
+          "type": "number",
+          "default": 0.55,
+          "minimum": 0.25,
+          "maximum": 1.0,
+          "description": "Minimum automatic fit-to-width scale ratio so text stays readable in narrow side-by-side panes."
+        },
+        "trueDocx.maxComfortableScale": {
+          "type": "number",
+          "default": 1.5,
+          "minimum": 1.0,
+          "maximum": 3.0,
+          "description": "Maximum automatic fit-to-width scale ratio on wide screens."
+        },
+        "trueDocx.showCaptureStatusBar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a persistent Window Capture button in the VS Code status bar."
+        },
+        "trueDocx.feedbackPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom directory for saving one-click viewport screenshots (defaults to .feedback in the workspace or extension)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && npx vsce package"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

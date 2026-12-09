@@ -1,0 +1,10 @@
+.vscode/**
+.vscode-test/**
+.feedback/**
+scripts/**
+src/**
+tsconfig.json
+esbuild.mjs
+**/*.map
+*.vsix
+node_modules/**
